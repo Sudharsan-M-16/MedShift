@@ -1,0 +1,6 @@
+cohort,split,images,patients,studies,positives,prevalence
+nih,calibration,16,8,,8,0.5
+nih,test,40,20,,20,0.5
+nih,train,128,64,,64,0.5
+nih,validation,16,8,,8,0.5
+chexpert,external,24,24,24.0,12,0.5

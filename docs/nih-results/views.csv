@@ -1,0 +1,9 @@
+cohort,split,view,images
+nih,calibration,AP,3220
+nih,calibration,PA,5753
+nih,test,AP,14500
+nih,test,PA,11096
+nih,train,AP,24043
+nih,train,PA,44701
+nih,validation,AP,3047
+nih,validation,PA,5760

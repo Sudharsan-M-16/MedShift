@@ -1,0 +1,6 @@
+cohort,split,view,images
+nih,calibration,PA,16
+nih,test,PA,40
+nih,train,PA,128
+nih,validation,PA,16
+chexpert,external,AP,24

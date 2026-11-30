@@ -1,0 +1,46 @@
+# Transfer of uncertainty-based referral policies for pleural effusion classification
+
+**Working manuscript · NIH results through November 30, 2026.** This AI-assisted draft gives the student a methods and results record to verify and revise. Stanford evaluation and the student's discussion are pending.
+
+## Introduction
+
+A model that can defer a chest radiograph introduces two quantities a hospital would need to understand: the fraction of images sent for review and the number of errors among images the model accepts. A cutoff chosen to meet a workload on calibration patients can lead to a different workload on held-out patients. MedShift asks how much that workload changes, whether ordinary confidence or dropout disagreement better identifies errors at the same workload, and how many positive cases receive a retained negative prediction.
+
+Work on predictive uncertainty under dataset shift motivates evaluating probabilities and decision rules beyond the data used to fit them. This study uses an internal NIH test as a reference before applying the fully frozen policy to a Stanford cohort. It is a retrospective experiment. Referral is simulated, and downstream reader performance is unobserved. [Ovadia et al.](https://papers.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html)
+
+## Related work
+
+Guo et al. studied temperature scaling as a low-dimensional post-training calibration method. With one binary logit and positive temperature, the transformation preserves the sign of the logit and its order. A change in Brier score can therefore occur without a change in AUROC. Gal and Ghahramani motivate repeated dropout inference for estimating predictive uncertainty. Here only the dropout head is sampled. A small spread across those samples measures agreement under that particular perturbation and can coexist with an incorrect deterministic prediction. [Guo et al.](https://proceedings.mlr.press/v70/guo17a.html) · [Gal and Ghahramani](https://proceedings.mlr.press/v48/gal16.html)
+
+Prior referral work includes chest radiographs, CheXpert and NIH, and evaluation across coverage levels. Our contribution is the specific evidence produced by freezing the NIH policy and separating change in its numerical cutoff's workload from change in its error ranking. Publication novelty has not been established. [Related experiments and scope](master-brief.md)
+
+## Methods
+
+**Cohorts and units.** We used 112,120 frontal NIH images from 30,805 patients. An image was positive when its pipe-delimited finding list included the exact token `Effusion`. The four disjoint patient sets comprised 68,744 training images, 8,807 checkpoint-selection images, 8,973 calibration images, and 25,596 images in the official test list. Positive counts were 6,837, 890, 932 and 4,658, respectively. The reference label is derived from documented findings. Planned Stanford evaluation uses one frontal image per eligible validation study and explicit binary radiologist labels. Uncertain-only studies are examined separately if present. [NIH dataset and attribution](https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest) · [Irvin et al., CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/)
+
+**Classifier.** Images were converted to grayscale, resized with preserved aspect ratio, padded to 224 × 224, replicated over three channels, and ImageNet-normalized. We fine-tuned an ImageNet-initialized DenseNet-121 with a dropout probability of 0.2 before its single output logit. Training used unweighted binary cross-entropy, AdamW at a learning rate of 0.0001, and an effective batch of 16. The checkpoint with maximum validation average precision was selected within each run. Training stopped after three epochs without improvement or a maximum of 12 epochs. Seeds were 17, 29 and 43; seed 17 was designated for the headline analysis.
+
+**Policies.** For each selected checkpoint we fitted one temperature on NIH calibration patients by minimizing negative log-likelihood. The class prediction used the sign of the deterministic logit. Confidence acceptance used the absolute distance of raw predicted probability from 0.5. Dropout acceptance used lower probability standard deviation across 20 stochastic head passes with frozen batch normalization. For each method we selected source cutoffs targeting 90% and 80% coverage. Ties at the cutoff were accepted together. The primary endpoint uses the 90% target. A separate retrospective comparison holds coverage equal across methods, using expected errors within tied score groups.
+
+**Analysis.** We report referral rate, accepted errors divided by accepted cases, retained false negatives per 1,000 eligible images, deferred positives, and the mean risk over nonempty coverage prefixes. Secondary metrics include AUROC, average precision, Brier score, ten-bin ECE and negative log-likelihood. The headline intervals use 2,000 patient-clustered bootstrap samples, with identical resamples for comparisons of methods on the same cohort. The frozen rules and fitted model are held fixed during resampling. The case-mix standardization below was added after observing NIH workload drift and is exploratory.
+
+## Preliminary results on NIH
+
+At the primary frozen confidence cutoff, seed 17 referred **5,667 of 25,596 images (22.14%)** and accepted 19,929. Among accepted images there were 2,175 classification errors, including 1,500 retained false negatives (**58.60 per 1,000 total images**). A further 2,091 labeled-positive images were deferred. The dropout rule referred 5,224 images, retained 2,462 errors and 1,910 false negatives, and deferred 2,200 labeled-positive images. The raw classifier had AUROC 0.8181 and average precision 0.4918 at a test prevalence of 18.20%. Temperature scaling changed Brier score from 0.12284 to 0.12253. [Full held-out NIH results](nih-results/report.md)
+
+| Seed | Confidence / dropout error at 90% matched coverage | Confidence / dropout error at 80% matched coverage |
+|---|---:|---:|
+| 17 | 14.88% / 15.31% | 11.56% / 12.19% |
+| 29 | 13.42% / 14.52% | 10.65% / 11.89% |
+| 43 | 14.11% / 14.66% | 10.95% / 11.91% |
+
+Confidence retained fewer errors at both matched workloads for every seed. The paired seed-17 difference in error, dropout minus confidence, was **0.43 percentage points** at 90% coverage (95% patient-bootstrap interval 0.12–0.74) and **0.63 points** at 80% coverage (0.28–1.08). All seeds used the same patients, so the six comparisons do not constitute six independent validation cohorts. [Operating points](nih-results/referral-policy.csv) · [Intervals](nih-results/referral-intervals.csv)
+
+**Exploratory workload analysis.** The frozen seed-17 confidence cutoff was 0.136891. Median confidence fell from 0.4669 on calibration to 0.3496 on test. Applying the calibration referral probabilities within each label-by-projection stratum to the test proportions would yield 13.87% referral. The observed test value of 22.14% leaves an 8.27-percentage-point residual under that descriptive calculation. It identifies a change in the conditional score distributions; its causes remain open. [NIH audit and stratum results](nih-audit.md)
+
+**Image-overlap sensitivity.** Although patient identifiers were disjoint, four groups of identical source images crossed partitions. Three held-out test images matched training images and one calibration image matched a training image. Excluding those three test images with the original policies frozen changed the headline referral rate from 22.1402% to 22.1428%. Confidence retained fewer errors than dropout at both matched workloads for all three seeds after exclusion. The calibration overlap and the possibility of near-duplicates limit interpretation. [Duplicate audit and sensitivity](nih-audit.md)
+
+## Discussion to complete with the student
+
+Before viewing Stanford outcomes, record a dated prediction and the reasoning behind it. Write the first interpretation of why confidence might have ranked NIH errors better than this particular dropout estimator. Name one diagnostic that could distinguish your explanation from an alternative. Address the different labeling processes, patient clustering, absence of downstream clinician outcomes and the limitations of transferring results between image-level and study-level cohorts. Add external counts and conclusions only after authorized evaluation.
+
