@@ -1,0 +1,6 @@
+version = 2
+primary_coverage = 0.90
+secondary_coverage = 0.80
+tie_policy = "accept all scores at the cutoff"
+matched_workload = "expected errors under uniform ordering within ties"
+units = { nih = "image", chexpert = "study" }

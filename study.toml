@@ -1,0 +1,15 @@
+[study]
+nih = "data/nih"
+chexpert = "data/CheXpert-v1.0-small"
+output = "runs/study"
+split_seed = 2026
+seeds = [17, 29, 43]
+size = 224
+batch = 16
+epochs = 12
+patience = 3
+lr = 0.0001
+dropout = 0.2
+passes = 20
+coverage = 0.9
+bootstrap = 2000
