@@ -4,6 +4,20 @@ Can a pleural-effusion classifier trained on NIH chest radiographs identify the 
 
 Use the [master execution brief](docs/master-brief.md) for the frozen referral policies, milestone checklist, AI tutoring rules and portfolio deliverables. The primary and secondary operating points live in `evaluation.toml`, separate from the training signature. The revised report includes referral drift, missed positives per 1,000, AURC, subgroup outcomes, patient-bootstrap comparisons and inference cost.
 
+[Technical report](docs/technical-report.md) · [Completion audit](docs/final-audit.md) · [30-day learning curriculum](docs/learning/README.md)
+
+**Workflow** — Frontal image → grayscale resize and padding → ImageNet-pretrained DenseNet-121 → one logit → frozen binary and referral decisions → patient-clustered evaluation. The study compares ordinary confidence and head dropout at both frozen thresholds and matched workload.
+
+```powershell
+uv sync --locked
+uv run --locked python -m pytest -q
+uv run --locked python -m medshift smoke
+uv run --locked python -m scripts.audit_nih
+uv run --locked python -m scripts.replay_nih
+```
+
+The last two commands require local NIH run artifacts. The mock external interface uses synthetic data. A mirror’s presence does not establish research-use authorization. Study limitations include exact-image overlap across source partitions, report-derived source labels, and an external validation comparison pending authorized access.
+
 ## Held-out NIH results
 
 All three NIH seeds completed training, calibration and held-out evaluation. For the predeclared seed 17, the confidence rule targeting 10% referral on calibration patients referred 5,667 of 25,596 test images (22.14%). Among 19,929 accepted images, 2,175 predictions were incorrect. Of the 4,658 labeled positives, 2,091 were deferred and 1,500 were retained false negatives. External transfer awaits authorized CheXpert validation data.

@@ -6,3 +6,4 @@ runs/
 *.pt
 *.tar.gz
 *.zip
+/archive/
