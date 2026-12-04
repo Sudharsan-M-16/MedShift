@@ -1,0 +1,180 @@
+[
+  {
+    "seed": 17,
+    "temperature": 0.9213116901978254,
+    "excluded_calibration": 1,
+    "excluded_test": 3,
+    "policy": {
+      "spec": {
+        "version": 2,
+        "primary_coverage": 0.9,
+        "secondary_coverage": 0.8,
+        "tie_policy": "accept all scores at the cutoff",
+        "matched_workload": "expected errors under uniform ordering within ties",
+        "units": {
+          "nih": "image",
+          "chexpert": "study"
+        }
+      },
+      "points": [
+        {
+          "method": "confidence",
+          "target": 0.9,
+          "cutoff": 0.13689091636279216,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "dropout",
+          "target": 0.9,
+          "cutoff": -0.022502897,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "confidence",
+          "target": 0.8,
+          "cutoff": 0.28463316173521047,
+          "calibration_referral": 0.1999554168524298
+        },
+        {
+          "method": "dropout",
+          "target": 0.8,
+          "cutoff": -0.01676662,
+          "calibration_referral": 0.1999554168524298
+        }
+      ]
+    }
+  },
+  {
+    "seed": 29,
+    "temperature": 1.0684781263564533,
+    "excluded_calibration": 1,
+    "excluded_test": 3,
+    "policy": {
+      "spec": {
+        "version": 2,
+        "primary_coverage": 0.9,
+        "secondary_coverage": 0.8,
+        "tie_policy": "accept all scores at the cutoff",
+        "matched_workload": "expected errors under uniform ordering within ties",
+        "units": {
+          "nih": "image",
+          "chexpert": "study"
+        }
+      },
+      "points": [
+        {
+          "method": "confidence",
+          "target": 0.9,
+          "cutoff": 0.18636696608180964,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "dropout",
+          "target": 0.9,
+          "cutoff": -0.017108647,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "confidence",
+          "target": 0.8,
+          "cutoff": 0.35324826839124157,
+          "calibration_referral": 0.1999554168524298
+        },
+        {
+          "method": "dropout",
+          "target": 0.8,
+          "cutoff": -0.012466653,
+          "calibration_referral": 0.1999554168524298
+        }
+      ]
+    }
+  },
+  {
+    "seed": 43,
+    "temperature": 1.141958027054455,
+    "excluded_calibration": 1,
+    "excluded_test": 3,
+    "policy": {
+      "spec": {
+        "version": 2,
+        "primary_coverage": 0.9,
+        "secondary_coverage": 0.8,
+        "tie_policy": "accept all scores at the cutoff",
+        "matched_workload": "expected errors under uniform ordering within ties",
+        "units": {
+          "nih": "image",
+          "chexpert": "study"
+        }
+      },
+      "points": [
+        {
+          "method": "confidence",
+          "target": 0.9,
+          "cutoff": 0.16852544297695,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "dropout",
+          "target": 0.9,
+          "cutoff": -0.01968074,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "confidence",
+          "target": 0.8,
+          "cutoff": 0.3367092521289319,
+          "calibration_referral": 0.1999554168524298
+        },
+        {
+          "method": "dropout",
+          "target": 0.8,
+          "cutoff": -0.013302765,
+          "calibration_referral": 0.1999554168524298
+        }
+      ]
+    }
+  },
+  {
+    "seed": "ensemble",
+    "temperature": 0.971008561574326,
+    "policy": {
+      "spec": {
+        "version": 2,
+        "primary_coverage": 0.9,
+        "secondary_coverage": 0.8,
+        "tie_policy": "accept all scores at the cutoff",
+        "matched_workload": "expected errors under uniform ordering within ties",
+        "units": {
+          "nih": "image",
+          "chexpert": "study"
+        }
+      },
+      "points": [
+        {
+          "method": "confidence",
+          "target": 0.9,
+          "cutoff": 0.1625584155646831,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "dropout",
+          "target": 0.9,
+          "cutoff": -0.08697042628081804,
+          "calibration_referral": 0.0999777084262149
+        },
+        {
+          "method": "confidence",
+          "target": 0.8,
+          "cutoff": 0.31850171974243535,
+          "calibration_referral": 0.1999554168524298
+        },
+        {
+          "method": "dropout",
+          "target": 0.8,
+          "cutoff": -0.0539141227217799,
+          "calibration_referral": 0.1999554168524298
+        }
+      ]
+    }
+  }
+]

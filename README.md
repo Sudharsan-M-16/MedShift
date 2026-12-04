@@ -18,6 +18,10 @@ uv run --locked python -m scripts.replay_nih
 
 The last two commands require local NIH run artifacts. The mock external interface uses synthetic data. A mirror’s presence does not establish research-use authorization. Study limitations include exact-image overlap across source partitions, report-derived source labels, and an external validation comparison pending authorized access.
 
+## Faculty review and exploratory results
+
+The duplicate-cleaned sensitivity analysis, ensemble comparison, model-only inference profiles and synthetic-shift results are documented in the technical report. Use the faculty-review package to reproduce the extensions and the advanced learning lab to defend them. [Faculty review](docs/faculty-review.md) · [Protocol](docs/exploratory-protocol.md) · [Advanced lab](docs/learning/exploratory-lab.md)
+
 ## Held-out NIH results
 
 All three NIH seeds completed training, calibration and held-out evaluation. For the predeclared seed 17, the confidence rule targeting 10% referral on calibration patients referred 5,667 of 25,596 test images (22.14%). Among 19,929 accepted images, 2,175 predictions were incorrect. Of the 4,658 labeled positives, 2,091 were deferred and 1,500 were retained false negatives. External transfer awaits authorized CheXpert validation data.

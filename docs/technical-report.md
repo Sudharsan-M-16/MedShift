@@ -49,6 +49,16 @@ Confidence retained fewer errors at both matched workloads for every seed. The p
 **Image-overlap sensitivity.** Although patient identifiers were disjoint, four groups of identical source images crossed partitions. Three held-out test images matched training images and one calibration image matched a training image. Excluding those three test images with the original policies frozen changed the headline referral rate from 22.1402% to 22.1428%. Confidence retained fewer errors than dropout at both matched workloads for all three seeds after exclusion. The calibration overlap and the possibility of near-duplicates limit interpretation. [Duplicate audit and sensitivity](nih-audit.md)
 
 
+## Exploratory sensitivity, robustness and inference cost
+
+After the original analysis, we removed three held-out images and one calibration image with exact training matches. We fitted new temperatures and cutoffs on the 8,972 remaining calibration images and applied them to 25,593 test images. The operating counts at both targets were unchanged by the refit on this cleaned test set. The results support robustness of the observed method ordering to this specific exclusion.
+
+An ensemble averaging probabilities from the existing three checkpoints reached AUROC 0.8271. At 90% matched coverage its confidence rule retained 13.43% errors with ensemble decisions and 14.50% with seed-17 decisions. Between-model disagreement had higher matched error in both comparisons. Uniform retention with seed-17 decisions yields 18.11% expected retained error. The ensemble experiment compares probability averaging and ranking by disagreement using the existing same-architecture seeds. [Ensemble reference](https://papers.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html) · [Results and intervals](exploratory-results/README.md)
+
+In the 256-patient pixel perturbation study, Gaussian noise at SD 25 lowered frozen confidence referral from 10.16% to zero and increased retained false negatives from 5 to 26. Blur at radius 3 raised referral to 34.38% and matched retained error from 5.21% to 14.76%. The clean subset uses one image per patient and has different performance from the full image-weighted cohort. Changes under these transformations support sensitivity to the specified inputs. The effects do not identify causes of the original NIH workload drift.
+
+On the RTX 4070 Laptop GPU, median resident-batch latency was 43.55 ms for confidence, 46.08 ms for 20-pass head dropout and 124.94 ms for the three-checkpoint ensemble. The full table gives p95, throughput, peak allocated memory and the 5/10/20/50 draw ablation. AP/PA, recorded age and recorded sex results are descriptive. AP referral exceeded PA referral, while high-confidence errors selected for review were concentrated in PA within the selected lists. Projection, case mix and label differences can all affect these contrasts. [Exploratory protocol](exploratory-protocol.md) · [Figures, timing and subgroup results](exploratory-results/README.md)
+
 ## Discussion and limitations
 
 Within NIH the observed results support the workload-drift hypothesis. Confidence also had lower matched-workload error for the three tested checkpoints against this head-only dropout implementation. Possible explanations include the restricted source of stochastic variation and sampling noise across twenty passes. The experiment does not isolate either mechanism. The stratum analysis is descriptive and leaves an 8.27-point residual. Different populations, reference standards, acquisition, compression and aspect-preserving padding may affect comparisons. NIH weights images while the planned external evaluation weights studies. External validation is small, and its patient-level intervals would reflect finite sampling on a single cohort. Differences could reflect prevalence, case mix or label semantics as well as the institution.
@@ -68,6 +78,8 @@ A source-calibrated referral target can drift substantially even within a datase
 3. Guo et al. On Calibration of Modern Neural Networks. ICML 2017. [Proceedings paper](https://proceedings.mlr.press/v70/guo17a.html)
 4. Gal and Ghahramani. Dropout as a Bayesian Approximation. ICML 2016. [Proceedings paper](https://proceedings.mlr.press/v48/gal16.html)
 5. Ovadia et al. Can You Trust Your Model’s Uncertainty? NeurIPS 2019. [Proceedings paper](https://papers.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html)
+
+6. Lakshminarayanan, Pritzel and Blundell. Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles. NeurIPS 2017. [Proceedings paper](https://papers.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html)
 
 ## Figures
 

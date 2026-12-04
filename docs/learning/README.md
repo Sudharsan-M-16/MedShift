@@ -2,6 +2,8 @@
 
 Start with the [lessons](lessons.md), then use the [lab and presentation guide](lab.md) and [question bank](questions.md). Worked examples use toy values and the lab tasks are for your independent attempt. Record your prediction, observed result and explanation before reading the reference function. Ask for one hint at a time.
 
+After the core lessons, complete the [advanced defense lab](exploratory-lab.md) on duplicate exclusions, ensembles, inference timing, synthetic corruption and subgroup interpretation.
+
 ## Thirty days
 
 | Days | Daily work in order |

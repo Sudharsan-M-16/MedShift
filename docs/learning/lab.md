@@ -46,6 +46,8 @@ Use tests as specifications. Save solutions separately and revisit after a fresh
 - Measured referral workload drift from 10.00% on calibration to 22.14% across 25,596 held-out NIH images and compared methods at matched coverage using clustered bootstrap intervals.
 - Audited exact image overlap across patient-separated partitions and independently reproduced all 24 files in the NIH report from saved artifacts.
 
+- Extended the study with duplicate-cleaned calibration, a three-checkpoint ensemble, controlled corruption tests across 256 NIH patients, and synchronized GPU inference profiling.
+
 ## Two-minute explanation
 
 **0:00–0:30.** Our question is whether a threshold that sends 10% of cases for review on calibration patients produces the same workload on a different cohort. I trained one-logit DenseNet classifiers on NIH and kept separate patient groups for model selection, calibration and testing.

@@ -13,7 +13,7 @@
 | Workload, ranking and compute | Both operating points, AURC, random expected retained risk, false negatives per 1,000, AP/PA summaries and model-only timing. Timing is hardware-dependent. |
 | External cohort | Local Kaggle-mirror validation CSV describes 234 images from 200 patients. All referenced images passed image verification. 32 lateral images and two extra frontal images were excluded. Nominal eligible set has 200 studies, 64 positives, 169 AP and 31 PA. No uncertain or missing effusion labels in the frontal rows. These checks establish local structural consistency. Provenance equivalence and research-use authorization remain unresolved. CSV SHA-256: aa43403f7bb183a35ae3bb9152896c1fe9a5b297635e0b541e363b776830ec4a. |
 | External performance and sensitivity | Blocked on authorized validation material and the student’s dated forecast. No actual external predictions found. A zero-uncertain authorized cohort would make the planned label-policy contrast uninformative. |
-| Future extensions | Ensemble, multi-finding analysis and extra datasets are outside the primary comparison. |
+| Future extensions | The exploratory three-checkpoint ensemble, corruption study, profiles and subgroup sensitivity are complete. Multi-finding prediction and additional datasets remain outside the primary comparison. |
 | Release | Track only code, text and aggregate plots/tables. The mirror folder is ignored along with raw data, run directories and checkpoints. GitHub remains private. |
 
 The NIH study supports workload drift within the source release, plus better matched-workload ranking for confidence than for this implementation of head dropout on the observed splits. Attribution to a hospital effect and the external-transfer hypothesis require external outcomes. See the [detailed NIH audit](nih-audit.md) and [technical report](technical-report.md).
@@ -35,3 +35,14 @@ The NIH study supports workload drift within the source release, plus better mat
 - The current NIH replay regenerated 24 report files byte-for-byte and checked all 15 published aggregate artifacts. Earlier snapshot differences are documented in the [NIH audit](nih-audit.md).
 - The mock external CLI passed using the three real frozen checkpoints and synthetic images, including an uncertain-only study. This verifies integration and threshold provenance.
 - The final trained artifacts and numerical results remain the existing NIH study. The completed technical report is an undergraduate portfolio document. External scientific conclusions and peer review remain pending.
+
+## Extension checklist
+
+- [x] Refit NIH-only temperatures and thresholds after excluding training-matching calibration and test images.
+- [x] Compare head dropout, deterministic confidence, random referral in expectation and a three-checkpoint ensemble.
+- [x] Profile synchronized batch latency and run the predetermined perturbation and pass-count experiments.
+- [x] Publish aggregate results, figures, conditional patient intervals and faculty-review materials.
+- [ ] Obtain authorized Stanford data and record the prospective forecast.
+- [ ] Evaluate cross-institutional transfer under the existing protocol.
+
+The source models were preserved. Thirteen automated tests and the synthetic demonstration passed. The original 24-file NIH report still reproduces byte-for-byte. [Exploratory evidence](exploratory-results/README.md) · [Faculty review](faculty-review.md)
