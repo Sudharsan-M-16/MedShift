@@ -13,4 +13,4 @@ The undergraduate project fits the original agreement's research purpose. The un
 
 To reuse the existing files, obtain Stanford's confirmation that your research-use permission covers this v1.0-small validation copy. Alternatively, obtain the validation CSV and images through the Stanford route under the applicable terms. Only the validation material is needed. [Stanford AIMI dataset access](https://aimi.stanford.edu/datasets/chexpert-chest-x-rays)
 
-No target inference was run for this reassessment. The original three-seed frozen workflow is ready. Dataset files and patient-level artifacts stay local.
+No target inference was run during the original terms review. The user later elected to run an exploratory local evaluation of the existing Kaggle mirror. See the [results and provenance](chexpert-mirror-results/README.md). Stanford authorization and official-release equivalence remain unverified.

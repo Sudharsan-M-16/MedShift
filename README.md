@@ -24,9 +24,13 @@ The duplicate-cleaned sensitivity analysis, ensemble comparison, model-only infe
 
 ## Held-out NIH results
 
-All three NIH seeds completed training, calibration and held-out evaluation. For the predeclared seed 17, the confidence rule targeting 10% referral on calibration patients referred 5,667 of 25,596 test images (22.14%). Among 19,929 accepted images, 2,175 predictions were incorrect. Of the 4,658 labeled positives, 2,091 were deferred and 1,500 were retained false negatives. External transfer awaits authorized CheXpert validation data.
+All three NIH seeds completed training, calibration and held-out evaluation. For the predeclared seed 17, the confidence rule targeting 10% referral on calibration patients referred 5,667 of 25,596 test images (22.14%). Among 19,929 accepted images, 2,175 predictions were incorrect. Of the 4,658 labeled positives, 2,091 were deferred and 1,500 were retained false negatives. An exploratory Kaggle-mirror evaluation is available below.
 
 [NIH report and figures](docs/nih-results/report.md) · [All seeds and both operating points](docs/nih-results/referral-policy.csv) · [Patient-bootstrap intervals](docs/nih-results/referral-intervals.csv)
+
+## Exploratory external evaluation
+
+The existing three NIH checkpoints were evaluated unchanged on 200 frontal validation studies from a local Kaggle mirror labeled CheXpert-v1.0-small. Stanford authorization and official-release equivalence remain unverified. For seed 17, the frozen confidence rule referred **19.50%**, versus **22.14%** on held-out NIH. Its retained error at equal 90% coverage was **22.22%**, versus **14.88%** on NIH. The mirror run is exploratory, and the official-release comparison remains open. [External results, figures and reproduction commands](docs/chexpert-mirror-results/README.md)
 
 ## Run the offline demonstration
 

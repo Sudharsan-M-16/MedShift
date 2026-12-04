@@ -1,10 +1,10 @@
 # Transfer of uncertainty-based referral policies for pleural effusion classification
 
-**Technical research report · December 3, 2026.** Undergraduate portfolio report. Peer review and authorized external evaluation are pending.
+**Technical research report · December 3, 2026.** Undergraduate portfolio report. Includes a separately labeled exploratory external evaluation on a Kaggle mirror. Peer review and evaluation on a verified, authorized Stanford release are pending.
 
 ## Abstract
 
-We evaluated frozen referral policies for pleural-effusion classification using ImageNet-pretrained DenseNet-121 across three NIH training seeds. At the predeclared seed-17 confidence threshold, referral rose from 10.00% on calibration to 22.14% on 25,596 held-out NIH images. Confidence retained fewer errors than dropout disagreement in all six seed-by-workload comparisons. At 90% matched coverage, seed-17 retained error was 14.88% for confidence and 15.31% for dropout. A post hoc image-overlap analysis preserved the method ordering. The study establishes within-NIH workload drift and leaves the Stanford transfer hypothesis open.
+We evaluated frozen referral policies for pleural-effusion classification using ImageNet-pretrained DenseNet-121 across three NIH training seeds. At the predeclared seed-17 confidence threshold, referral rose from 10.00% on calibration to 22.14% on 25,596 held-out NIH images. Confidence retained fewer errors than dropout disagreement in all six seed-by-workload comparisons. At 90% matched coverage, seed-17 retained error was 14.88% for confidence and 15.31% for dropout. A post hoc image-overlap analysis preserved the method ordering. The study establishes within-NIH workload drift. An exploratory Kaggle-mirror run measured 19.50% referral and 22.22% matched retained error at the seed-17 confidence rule and 90% target. Official-release equivalence and Stanford authorization remain unverified.
 
 ## Research question
 
@@ -49,6 +49,16 @@ Confidence retained fewer errors at both matched workloads for every seed. The p
 **Image-overlap sensitivity.** Although patient identifiers were disjoint, four groups of identical source images crossed partitions. Three held-out test images matched training images and one calibration image matched a training image. Excluding those three test images with the original policies frozen changed the headline referral rate from 22.1402% to 22.1428%. Confidence retained fewer errors than dropout at both matched workloads for all three seeds after exclusion. The calibration overlap and the possibility of near-duplicates limit interpretation. [Duplicate audit and sensitivity](nih-audit.md)
 
 
+## Exploratory external transfer on the Kaggle mirror
+
+The extracted CheXpert-v1.0-small Kaggle copy supplied 200 eligible validation studies with 64 positive labels. The three original NIH checkpoints and all thresholds were copied by hash into an isolated run directory. The original eligibility rules selected one frontal image per study. The workbook contained no dated external forecast. The panel below reports an exploratory analysis of this particular mirror. Stanford authorization and exact equivalence to the official release remain unverified.
+
+For seed 17, the frozen confidence rule referred 39/200 studies, retained 28 errors among 161 accepted studies, and deferred 32 labeled positives. The 28 accepted errors were all false negatives. Dropout referred 26/200, retained 39 errors among 174 accepted studies, and deferred 20 positives. At matched 90% coverage the error difference, dropout minus confidence, was +2.78 points with a paired 95% patient-bootstrap interval of −0.56 to +5.00. The confidence rule's matched risk rose 7.35 points versus NIH (independent-cohort interval +0.85 to +14.19), while its frozen workload fell 2.64 points (interval −8.39 to +3.23). Confidence matched or beat dropout in every seed-by-workload comparison on the mirror. No model was retrained and no target fitting occurred.
+
+External AUROC was 0.8830, 0.8319 and 0.8894 for seeds 17, 29 and 43, respectively. Seed 17 nevertheless detected just 15 of 64 positives at full coverage with the fixed binary threshold. The NIH temperature worsened its Brier from 0.1586 to 0.1610, while Brier improved for the other two seeds. These outcomes show evidence of operating-point drift and worse matched risk on this cohort. The study unit, label sources, prevalence, sample size and mirror provenance constrain any institutional interpretation. [All-seed comparisons, calibration and bootstrap intervals](chexpert-mirror-results/README.md)
+
+![External mirror reliability and risk–coverage curves](chexpert-mirror-results/reliability-risk.png)
+
 ## Exploratory sensitivity, robustness and inference cost
 
 After the original analysis, we removed three held-out images and one calibration image with exact training matches. We fitted new temperatures and cutoffs on the 8,972 remaining calibration images and applied them to 25,593 test images. The operating counts at both targets were unchanged by the refit on this cleaned test set. The results support robustness of the observed method ordering to this specific exclusion.
@@ -65,11 +75,11 @@ Within NIH the observed results support the workload-drift hypothesis. Confidenc
 
 ## Ethics and reproducibility
 
-NIH labels encode report-derived findings. The planned Stanford endpoint uses the binary expert validation labels. Referral is a simulated research action with no observed downstream clinical outcome. Keep dataset files, patient-level predictions, checkpoints and local case inventories out of Git. The local Kaggle copy passed structural checks, but authorization was unavailable. No external model predictions were generated for this report. Execute the locked tests, source audit and replay instructions in the README. The replay independently rebuilt all 24 NIH report outputs. [Completion audit](final-audit.md)
+NIH labels encode report-derived findings. The planned Stanford endpoint uses the binary expert validation labels. Referral is a simulated research action with no observed downstream clinical outcome. Keep dataset files, patient-level predictions, checkpoints and local case inventories out of Git. The local Kaggle copy passed structural checks, but authorization was unavailable. External mirror predictions were generated locally for the exploratory comparison after the user elected to proceed. Only aggregate results and plots are included in the report. Execute the locked tests, source audit and replay instructions in the README. The replay independently rebuilt all 24 NIH report outputs. [Completion audit](final-audit.md)
 
 ## Conclusion
 
-A source-calibrated referral target can drift substantially even within a dataset release. Equal-workload evaluation complemented the frozen-cutoff results by comparing error ranking directly. The cross-institutional hypothesis remains untested.
+A source-calibrated referral target can drift substantially even within a dataset release. Equal-workload evaluation complemented the frozen-cutoff results by comparing error ranking directly. The exploratory mirror comparison shows higher retained risk at matched coverage and lower frozen-threshold sensitivity. A formal cross-institutional claim requires confirmed release provenance, applicable use permissions, and transparent disclosure of the exploratory analysis.
 
 ## References
 

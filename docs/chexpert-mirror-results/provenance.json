@@ -1,0 +1,62 @@
+{
+  "source": "User-supplied Kaggle mirror labeled CheXpert-v1.0-small",
+  "scope": "Exploratory local non-commercial evaluation; Stanford authorization and official-release equivalence unverified",
+  "validation_csv_sha256": "aa43403f7bb183a35ae3bb9152896c1fe9a5b297635e0b541e363b776830ec4a",
+  "eligible_manifest_sha256": "a03a4f8d27e49d87b80cbd69b75185211cfd8b22e12597794cef373c1db568b4",
+  "frozen_inputs": {
+    "17": {
+      "best.pt": "81a27f3db01c60c27c023734bbdbf9eb7994b48117ca6282d848475d6ef5eb5d",
+      "rules.json": "de5886091fea14f87f0fab14ffa4160ba5675aa447e6735ba21368ddd129ff23",
+      "calibration.csv": "d44364a6a7a4d4e718703a32d831ae4593fddf469b1c2fdc89cc55bf83e684ef",
+      "nih.predictions.csv": "3fbc4b19840f61d70ffc8110d4ed0b116d7a8c813b5fa3e9eab7ca169c29bdc1",
+      "chexpert.predictions.csv": "c09fb697b7e43d2fd3c942586d2eb9bdf36e1253d3475800ec3457a4332b3b9c"
+    },
+    "29": {
+      "best.pt": "25d9501575df19255f693d7638cf2222da4b1da0cc9163e900bb51e2e1c5b755",
+      "rules.json": "23d6c259978e940418622def163a928a27a3cfead25fe3fdf1795a8f3bb03081",
+      "calibration.csv": "23a6ca1090f78970fcaf476fdf7d554f099eef266bed9f22525783d1921a0d99",
+      "nih.predictions.csv": "cb23f81490ccb01553b198507b6c46100e5caaca06df0b77fddfffc5abf51dea",
+      "chexpert.predictions.csv": "dd6a1e70e87a80652bc1a9bef7f427b2ce94646cc1ab8e6b241d0aa9138f78c7"
+    },
+    "43": {
+      "best.pt": "df62ebbbb57dadd2e57919cdeff98cc019de4cd693cf1444f63311a80918db4f",
+      "rules.json": "4c00db8d01a1308950059cdcd3e25a7b74c7e230f3bfb953b627e968c117ef50",
+      "calibration.csv": "cd46792de4ec3965e5edd2fdf4a9664ad1efa3492c5210dfcb8c8441272f23d7",
+      "nih.predictions.csv": "db35176919caed6e8a235fb2a292700f90edd9cf3e27d39271c54c9f228b47e5",
+      "chexpert.predictions.csv": "e682e0df18262c3a7b0ce5f36e122eed78d8161464967ae4b0e10dd9181c39b3"
+    }
+  },
+  "aggregate_sha256": {
+    "chexpert.17.confidence.curve.csv": "62b4f5b6d054a9e2b2ff944db53a1f169d9c43b1e366c295be201a16cfd9eda2",
+    "chexpert.17.dropout.curve.csv": "552b63bc391ae8bc773c4c563ae9a8e5c6fe35abae93f154b52ef8105b317c0b",
+    "chexpert.29.confidence.curve.csv": "23e64143a83e1b911249cd13ed104355e30b2deb022e1993575d90e4dc24b474",
+    "chexpert.29.dropout.curve.csv": "f5f4fe25daaf7c7e9534991a3554826ea954f8b9f671e3dc045ac596d3e4cdc8",
+    "chexpert.43.confidence.curve.csv": "6daab80f02b77f4921cf6685dfb9aa0c586d1922a84639456255c8fd77a414f8",
+    "chexpert.43.dropout.curve.csv": "7eeca50748494b67e75f600d6ac785d35cd75dfa609c8bfcde5030af07819a4d",
+    "chexpert.raw.bins.csv": "decf96d854d94bcae8c6fd027af02eecece4c5ad23a4e192ec5042fe563ad3b5",
+    "chexpert.scaled.bins.csv": "231eb3b38d58156ca2fe2d1cd93a069a6af069c233771db786b9b8ac8ca3c599",
+    "cohorts.csv": "38e4d61eb13cbad7fb18e96297c95246855c7142d9804731fdaf55886a4ee809",
+    "decisions.csv": "5bcf16d04dd375c5747f581d9f5b91825780e385db7ee09355cf2991987772f8",
+    "inference-cost.csv": "f197f66d2be1a652f569bc47c170afe6c0ac7a6e87b5da6edc7173798d5d3773",
+    "intervals.csv": "82f01c224920ef6cfc3c77305bd97dc129493baee5c061b479f433c70321f723",
+    "label-sensitivity.csv": "78a1476a6c7fe9604df47793725d2010f8f48f9ffa0e0742981977db3655e3cc",
+    "matched-coverage.csv": "7cf9e53a4649ab55788945335758b6fce902221b80129a980fb139f71e595fb0",
+    "nih.17.confidence.curve.csv": "17b82845c743f4b8487591200df1d3b33b16a0383241ae8c35b11a504dd5b824",
+    "nih.17.dropout.curve.csv": "2423824af8cb05e90ac9bd1815004a3cf3ef5732dfb90b215aa5f4b0103d2b0c",
+    "nih.29.confidence.curve.csv": "a3b9a56804358cdf0673df596ce235656d1d5b0c9b5c346e9ca248fca02160f0",
+    "nih.29.dropout.curve.csv": "28e793699e843cb7bda6015f82feebe6c02597e21b32c35021710497deb8dea9",
+    "nih.43.confidence.curve.csv": "414ee0dca98199142243c4d98b59fe4bb13e8e9f8957640ad5f2bd8c79396b83",
+    "nih.43.dropout.curve.csv": "434dd4ac8909fa5b4ea7f3216c78acfae5a6fc3482ce2c8abed5095ddfa1be66",
+    "nih.raw.bins.csv": "38cf7c6dc2a42d25e6c0f13b23aaa75784fb039b427635fc16b8bbefead2076c",
+    "nih.scaled.bins.csv": "33f7e60f59cc72a53663c6b89b95b9990e4bdd6f5c1fae5396b7d8180d0ba808",
+    "referral-intervals.csv": "2ca1b8a0bd55fdcbdc31ed7136e85c96eb23069e4ebf4fa8611fd5345609cdae",
+    "referral-policy.csv": "6515f74828be719729603feb38cb7f9c39befe68afd84684ad90c686de4d38bc",
+    "referral-transfer.png": "cd429013fc801493c8a331d5b0264179312f8d0f611ed05bf593ba05fe3f9ab7",
+    "referral-views.csv": "1445a19371a19d38deed30c08fd51ddd021d437714ddd9d01e5e115261d29886",
+    "reliability-risk.png": "eacbb4a022d58f44d93a46b03f8a794f8ec551288faf2cd1a6a6a286adaed722",
+    "scores.csv": "1ce1337cb2da4aec3fd3bc9c2abe5ffa0ff5a23aca7183015429574197bc92fe",
+    "seed-summary.csv": "52cdb55e2a646fc642209f6555b71274e821f068c421d5b0d51079fa4da81288",
+    "training.png": "f90c702bb0323cb322dd2c43741e970e3517f7a0c4f368c6afd7eab990095a97",
+    "views.csv": "e89e35c5a633380cab349042e4b5a0896ee8b755077797c28246db655fd70d73"
+  }
+}

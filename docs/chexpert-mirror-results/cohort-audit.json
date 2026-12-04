@@ -1,0 +1,42 @@
+{
+  "input": 234,
+  "excluded_view": 32,
+  "excluded_missing": 0,
+  "excluded_nonbinary": 0,
+  "all_label_values": {
+    "0.0": 167,
+    "1.0": 67
+  },
+  "frontal_label_values": {
+    "0.0": 138,
+    "1.0": 64
+  },
+  "uncertain_frontal": 0,
+  "uncertain_only_studies": 0,
+  "excluded_extra_frontal": 2,
+  "metadata_sha256": "aa43403f7bb183a35ae3bb9152896c1fe9a5b297635e0b541e363b776830ec4a",
+  "cohorts": [
+    {
+      "split": "external",
+      "images": 200,
+      "patients": 200,
+      "studies": 200,
+      "positives": 64,
+      "prevalence": 0.32
+    }
+  ],
+  "views": [
+    {
+      "split": "external",
+      "view": "AP",
+      "images": 169
+    },
+    {
+      "split": "external",
+      "view": "PA",
+      "images": 31
+    }
+  ],
+  "manifest_sha256": "a03a4f8d27e49d87b80cbd69b75185211cfd8b22e12597794cef373c1db568b4",
+  "cache_bytes": 5091967
+}
