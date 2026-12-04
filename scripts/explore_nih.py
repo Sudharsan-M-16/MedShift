@@ -13,7 +13,7 @@ from PIL import Image, ImageFilter
 from scipy.special import logit
 
 from medshift.io import configure, digest, manifest, save_csv, save_json
-from medshift.metrics import curve, probability_metrics, retained, scored, temperature
+from medshift.metrics import curve, probability_metrics, scored, temperature
 from medshift.model import Radiographs, batch_outputs, load_best, seed_all
 from medshift.referral import freeze, intervals, patient_draws, summarize_frame
 
@@ -92,6 +92,7 @@ def clean_results(cfg, out):
     overlap = set(duplicates.loc[duplicates.cache_hash.isin(hashes), "image"])
     observations, calibration, source_rules = [], [], []
     points, scores, bounds, curves, frozen = [], [], [], [], []
+    random_rows = []
     for seed in cfg["seeds"]:
         folder = root / str(seed)
         rules = json.loads((folder / "rules.json").read_text())
@@ -126,6 +127,22 @@ def clean_results(cfg, out):
             meta = {"seed": str(seed), "variant": name}
             points.extend(summarize_frame(frame, rule, meta))
             scores.extend(probability(frame, meta))
+            if name == "cleaned_refit":
+                for target in (0.8, 0.9):
+                    random_rows.append(
+                        {
+                            "seed": seed,
+                            "target": target,
+                            "eligible": len(frame),
+                            "expected_accepted": target * len(frame),
+                            "expected_errors": target
+                            * int((frame.label != frame.decision).sum()),
+                            "expected_deferred_positives": (1 - target)
+                            * int(frame.label.sum()),
+                            "expected_retained_fn": target
+                            * int(((frame.label == 1) & (frame.decision == 0)).sum()),
+                        }
+                    )
             if seed == 17:
                 draws = patient_draws(frame, rule, 2000, 17)
                 bounds.extend([intervals(draws, name), intervals(paired(draws), name)])
@@ -158,6 +175,7 @@ def clean_results(cfg, out):
                 seed="17", variant="cleaned_refit", method=m
             )
         )
+    save_csv(out / "random-referral.csv", pd.DataFrame(random_rows))
     save_json(out / "refitted-rules.json", frozen)
     save_csv(out / "sensitivity-and-ensemble.csv", pd.DataFrame(points))
     save_csv(out / "probability.csv", pd.DataFrame(scores))
@@ -299,11 +317,10 @@ def infer(cfg, out, frame, rules):
                 )
             finally:
                 net.dropout.eval()
-            for n in spread:
-                if n <= count:
-                    spread[n].extend(draws[:n].std(0, unbiased=False).cpu().tolist())
+            for n, values in spread.items():
+                values.extend(draws[:n].std(0, unbiased=False).cpu().tolist())
 
-        def result(n):
+        def result(n, outputs=outputs, spread=spread):
             return scored(
                 sampled.assign(logit=outputs, mc_std=spread[n]), rules["temperature"]
             )
